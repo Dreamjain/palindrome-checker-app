@@ -1,28 +1,16 @@
 # 🔄 Palindrome Checker App
 
-A Java learning project that explores palindrome checking through a sequence of use cases and incremental implementations.
+A Java learning project that builds a **palindrome checker incrementally through multiple use cases**. It focuses on input handling, string processing, conditions, and breaking a problem into manageable stages.
 
-## ✨ Overview
+## 🖼️ Logic Flow
 
-The project contains multiple Java classes representing different stages of a palindrome-checker application. It is structured as an incremental learning exercise covering input handling, string processing, conditions, and application logic.
-
-## 🧰 Tech Stack
-
-- **Language:** Java
-- **Project type:** Console-based learning application
-- **Build/IDE:** IntelliJ project structure
-
-## 🚀 Getting Started
-
-1. Install a Java JDK.
-2. Clone the repository.
-3. Open the project in your Java IDE.
-4. Run the desired use-case class from `src/`.
-
-Example entry point:
-
-```text
-src/Main.java
+```mermaid
+flowchart LR
+    I[Input String] --> N[Normalize / Process]
+    N --> C[Compare Characters]
+    C --> D{Same forwards and backwards?}
+    D -- Yes --> Y[Palindrome]
+    D -- No --> X[Not a Palindrome]
 ```
 
 ## 📚 Learning Focus
@@ -30,10 +18,31 @@ src/Main.java
 - String manipulation
 - Conditional logic
 - Input processing
-- Incremental software development
-- Breaking a problem into multiple use cases
+- Incremental development
+- Translating a problem statement into multiple use cases
 
-## 🎯 Project Status
+## 🧰 Technology
+
+![Java](https://img.shields.io/badge/Java-ED8B00?logo=openjdk&logoColor=white)
+![Learning](https://img.shields.io/badge/Project-Learning-blue)
+
+## 📁 Project Structure
+
+The `src/` directory contains `Main.java` and the incremental `UseCase` implementations. Each stage demonstrates another step in developing the palindrome-checking application.
+
+## 🚀 Getting Started
+
+1. Install a Java JDK.
+2. Open the project in a Java IDE.
+3. Run the desired class from `src/`.
+
+Example:
+
+```text
+src/Main.java
+```
+
+## 📌 Status
 
 Completed learning project.
 
