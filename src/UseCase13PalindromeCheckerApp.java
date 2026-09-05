@@ -1,8 +1,12 @@
-import java.util.*;
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.Scanner;
 
 public class UseCase13PalindromeCheckerApp {
 
-    // Method 1: Two Pointer Approach
+    private static final int BENCHMARK_ITERATIONS = 10_000;
+
+    // Method 1: Two Pointer Approach - O(n) time, O(1) auxiliary space.
     public static boolean twoPointerCheck(String str) {
         int start = 0;
         int end = str.length() - 1;
@@ -17,9 +21,9 @@ public class UseCase13PalindromeCheckerApp {
         return true;
     }
 
-    // Method 2: Stack Approach
+    // Method 2: Stack Approach - O(n) time, O(n) auxiliary space.
     public static boolean stackCheck(String str) {
-        Stack<Character> stack = new Stack<>();
+        Deque<Character> stack = new ArrayDeque<>();
 
         for (char c : str.toCharArray()) {
             stack.push(c);
@@ -33,7 +37,7 @@ public class UseCase13PalindromeCheckerApp {
         return true;
     }
 
-    // Method 3: Deque Approach
+    // Method 3: Deque Approach - O(n) time, O(n) auxiliary space.
     public static boolean dequeCheck(String str) {
         Deque<Character> deque = new ArrayDeque<>();
 
@@ -50,39 +54,54 @@ public class UseCase13PalindromeCheckerApp {
         return true;
     }
 
-    public static void main(String[] args) {
+    private static long benchmark(String input, PalindromeChecker checker) {
+        // Warm up the JVM so the comparison is less affected by first-run overhead.
+        for (int i = 0; i < 1_000; i++) {
+            checker.check(input);
+        }
 
-        Scanner sc = new Scanner(System.in);
+        long start = System.nanoTime();
+        for (int i = 0; i < BENCHMARK_ITERATIONS; i++) {
+            checker.check(input);
+        }
+        return (System.nanoTime() - start) / BENCHMARK_ITERATIONS;
+    }
+
+    @FunctionalInterface
+    private interface PalindromeChecker {
+        boolean check(String input);
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
 
         System.out.print("Enter a string: ");
-        String str = sc.nextLine();
+        String input = scanner.nextLine().trim();
 
-        // Two Pointer Timing
-        long start1 = System.nanoTime();
-        boolean result1 = twoPointerCheck(str);
-        long end1 = System.nanoTime();
+        if (input.isEmpty()) {
+            System.out.println("Input cannot be empty.");
+            return;
+        }
 
-        // Stack Timing
-        long start2 = System.nanoTime();
-        boolean result2 = stackCheck(str);
-        long end2 = System.nanoTime();
+        long twoPointerTime = benchmark(input, UseCase13PalindromeCheckerApp::twoPointerCheck);
+        long stackTime = benchmark(input, UseCase13PalindromeCheckerApp::stackCheck);
+        long dequeTime = benchmark(input, UseCase13PalindromeCheckerApp::dequeCheck);
 
-        // Deque Timing
-        long start3 = System.nanoTime();
-        boolean result3 = dequeCheck(str);
-        long end3 = System.nanoTime();
+        boolean expected = twoPointerCheck(input);
+        boolean stackResult = stackCheck(input);
+        boolean dequeResult = dequeCheck(input);
+
+        if (expected != stackResult || expected != dequeResult) {
+            throw new IllegalStateException("Palindrome implementations returned different results.");
+        }
 
         System.out.println("\nResults:");
+        System.out.println("Palindrome: " + expected);
+        System.out.println("Two Pointer Average: " + twoPointerTime + " ns");
+        System.out.println("Stack Average:       " + stackTime + " ns");
+        System.out.println("Deque Average:       " + dequeTime + " ns");
+        System.out.println("Iterations per method: " + BENCHMARK_ITERATIONS);
 
-        System.out.println("Two Pointer Result: " + result1 +
-                " | Time: " + (end1 - start1) + " ns");
-
-        System.out.println("Stack Result: " + result2 +
-                " | Time: " + (end2 - start2) + " ns");
-
-        System.out.println("Deque Result: " + result3 +
-                " | Time: " + (end3 - start3) + " ns");
-
-        sc.close();
+        scanner.close();
     }
 }
